@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Content Validator</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b57d0'/%3E%3Cpath d='M9 16.5l4.8 4.8L23 12' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+    <meta name="description" content="Verificacao automatica de assets do Shop App contra o guia de conteudo." />
+    <script type="module" crossorigin src="./assets/index-Dz40m6xB.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-ph3XnYMs.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <!--
+      Aviso no lugar da tela em branco. O site só funciona aberto por um
+      endereço (http ou https): com dois cliques no index.html o navegador
+      bloqueia os arquivos da página. E, já publicado, fica em branco quando a
+      pasta "assets" não está ao lado do index.html. Este trecho não depende de
+      nenhum outro arquivo, então aparece mesmo quando o resto não carrega.
+    -->
+    <div id="aviso-abertura" hidden style="max-width:560px;margin:12vh auto 0;padding:28px 30px;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#1a2029;background:#fff;border:1px solid #d5dbe3;border-radius:14px;line-height:1.55">
+      <p style="margin:0 0 10px;font-size:18px;font-weight:650">Validador de Conteúdo</p>
+      <div id="aviso-abertura-texto" style="font-size:14px"></div>
+    </div>
+    <script>
+      (function () {
+        var caixa = document.getElementById('aviso-abertura');
+        var texto = document.getElementById('aviso-abertura-texto');
+        function mostrar(html) {
+          if (document.getElementById('root').childNodes.length > 0) return;
+          texto.innerHTML = html;
+          caixa.hidden = false;
+          document.body.style.background = '#f4f6f9';
+        }
+        if (location.protocol === 'file:') {
+          mostrar(
+            '<p style="margin:0 0 10px">Esta página foi aberta direto do computador, e assim o navegador não deixa o site funcionar.</p>' +
+              '<p style="margin:0 0 10px"><b>O que fazer:</b> publique a pasta <b>validador-de-conteudo</b> no site (o passo a passo está no PDF que veio junto) e abra pelo endereço, que começa com <b>http://</b> ou <b>https://</b>.</p>' +
+              '<p style="margin:0;color:#4a5563">Não é preciso instalar nada. Só não funciona com dois cliques no arquivo.</p>',
+          );
+          return;
+        }
+        // Publicado, mas os arquivos da página não vieram.
+        window.addEventListener(
+          'error',
+          function (e) {
+            var el = e.target;
+            if (!el || (el.tagName !== 'SCRIPT' && el.tagName !== 'LINK')) return;
+            mostrar(
+              '<p style="margin:0 0 10px">Os arquivos do site não carregaram.</p>' +
+                '<p style="margin:0 0 10px"><b>O que conferir:</b> as pastas <b>assets</b> e <b>ocr</b> precisam estar publicadas ao lado do <b>index.html</b>, com os mesmos nomes e sem alterações.</p>' +
+                '<p style="margin:0;color:#4a5563">Depois de corrigir, recarregue a página com Ctrl+F5.</p>',
+            );
+          },
+          true,
+        );
+      })();
+    </script>
+  </body>
+</html>
